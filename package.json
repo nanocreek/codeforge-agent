@@ -1,0 +1,47 @@
+{
+  "name": "codeforge-agent",
+  "version": "1.0.0",
+  "description": "CodeForge — AI coding agent with OpenHands runtime. Deploy a complete AI software engineering team.",
+  "main": "dist/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "test": "node --test dist/**/*.test.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^5.0.1",
+    "http-proxy": "^1.18.1",
+    "jszip": "^3.10.1",
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/express": "^5.0.0",
+    "@types/http-proxy": "^1.17.15",
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.14",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "openhands",
+    "ai-agent",
+    "coding-agent",
+    "software-engineering",
+    "railway",
+    "telegram",
+    "discord",
+    "slack",
+    "mcp"
+  ],
+  "author": "CodeForge",
+  "license": "MIT"
+}

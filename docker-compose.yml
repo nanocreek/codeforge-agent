@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  codeforge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: codeforge-agent
+    ports:
+      - "8080:8080"
+    environment:
+      - SETUP_PASSWORD=${SETUP_PASSWORD:-changeme}
+      - LLM_MODEL=${LLM_MODEL:-anthropic/claude-sonnet-4-5}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - NODE_ENV=development
+    volumes:
+      - codeforge-data:/data
+      # Docker socket for sandbox container management
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  codeforge-data:
